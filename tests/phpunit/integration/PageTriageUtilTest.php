@@ -2,9 +2,13 @@
 
 namespace MediaWiki\Extension\PageTriage\Test;
 
-use MediaWiki\Extension\Notifications\Model\Event;
 use MediaWiki\Extension\PageTriage\PageTriageUtil;
+use MediaWiki\Notification\Notification;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\Title\Title;
+use MediaWiki\User\UserIdentityValue;
 
 /**
  * @covers \MediaWiki\Extension\PageTriage\PageTriageUtil
@@ -99,12 +103,8 @@ class PageTriageUtilTest extends PageTriageTestCase {
 	}
 
 	public function testCreateNotificationEvent() {
-		$this->markTestSkippedIfExtensionNotLoaded( 'Echo' );
-		// The hook handler in GrowthExperiments triggers DB access.
-		$this->clearHook( 'UserGetDefaultOptions' );
-
 		$title = Title::makeTitle( NS_MAIN, 'NotificationTest' );
-		$user = $this->getTestUser()->getUser();
+		$user = new UserIdentityValue( 1, 'NotificationTestUser' );
 		$type = 'pagetriage-add-maintenance-tag';
 		$extra = [
 			'tags' => [ 'under review' ],
@@ -112,17 +112,22 @@ class PageTriageUtilTest extends PageTriageTestCase {
 			'revId' => 163,
 		];
 
-		$status = PageTriageUtil::createNotificationEvent( $title, $user, $type, $extra );
-		$echoEvent = $status->getValue();
-		$this->assertInstanceOf( Event::class, $echoEvent );
+		$notification = null;
+		$notificationService = $this->createMock( NotificationService::class );
+		$notificationService->expects( $this->once() )
+			->method( 'notify' )
+			->willReturnCallback( static function ( Notification $n, RecipientSet $r ) use ( &$notification ) {
+				$notification = $n;
+			} );
+		$this->setService( 'NotificationService', $notificationService );
 
-		$titleResult = $echoEvent->getTitle()->getText();
-		$typeResult = $echoEvent->getType();
-		$extraTagResult = $echoEvent->getExtraParam( 'tags' );
+		PageTriageUtil::createNotificationEvent( $title, $user, $type, $extra );
+		$this->assertInstanceOf( WikiNotification::class, $notification );
 
-		$this->assertSame( 'NotificationTest', $titleResult );
-		$this->assertSame( $type, $typeResult );
-		$this->assertSame( $extra['tags'], $extraTagResult );
+		$this->assertSame( 'NotificationTest', $notification->getTitle()->getDBkey() );
+		$this->assertSame( $user, $notification->getAgent() );
+		$this->assertSame( $type, $notification->getType() );
+		$this->assertSame( $extra, $notification->getProperties() );
 	}
 
 	public function testGetUnreviewedDraftStats() {

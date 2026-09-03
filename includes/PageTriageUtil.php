@@ -3,22 +3,21 @@
 namespace MediaWiki\Extension\PageTriage;
 
 use Exception;
-use MediaWiki\Api\ApiRawMessage;
 use MediaWiki\Block\DatabaseBlock;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Extension\Notifications\Model\Event;
 use MediaWiki\Extension\PageTriage\Api\ApiPageTriageList;
 use MediaWiki\Extension\PageTriage\ArticleCompile\ArticleCompileAfcTag;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\Page\WikiPage;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use ORES\Hooks\Helpers;
-use StatusValue;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\Rdbms\IDatabase;
 use Wikimedia\Rdbms\IReadableDatabase;
@@ -507,34 +506,21 @@ class PageTriageUtil {
 	 * @param Title $title
 	 * @param UserIdentity $user
 	 * @param string $type notification type
-	 * @param array|null $extra
-	 * @return StatusValue
+	 * @param array $extra
 	 */
 	public static function createNotificationEvent(
-		Title $title, UserIdentity $user, string $type, ?array $extra = null
-	): StatusValue {
-		$status = StatusValue::newGood();
-		if ( !ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
-			return $status;
-		}
-
-		$params = [
-			'type' => $type,
-			'title' => $title,
-			'agent' => $user,
-		];
-
+		Title $title, UserIdentity $user, string $type, array $extra = []
+	): void {
 		if ( $extra ) {
 			$extra['note'] = self::truncateLongText( $extra['note'] );
-			$params['extra'] = $extra;
 		}
 
-		$echoEvent = Event::create( $params );
-		if ( $echoEvent instanceof Event ) {
-			return StatusValue::newGood( $echoEvent );
-		} else {
-			return StatusValue::newFatal( new ApiRawMessage( 'Failed to create Echo event.' ) );
-		}
+		MediaWikiServices::getInstance()->getNotificationService()->notify(
+			new WikiNotification( $type, $title, $user, $extra ),
+			// The actual recipients are resolved by Echo via the notification type's own
+			// user-locators config (Hooks::locateUsersForNotification()).
+			new RecipientSet( [] )
+		);
 	}
 
 	/**
