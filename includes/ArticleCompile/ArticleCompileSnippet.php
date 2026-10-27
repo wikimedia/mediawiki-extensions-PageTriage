@@ -27,8 +27,14 @@ class ArticleCompileSnippet extends ArticleCompile {
 					$this->metadata[$pageId]['snippet'] = self::generateArticleSnippet(
 						$text, $pageId, $lang, $msgParser
 					);
-					// Reference tag (and other tags) have text strings as the value.
-					$this->metadata[$pageId]['reference'] = $this->hasReferenceTag( $text ) ? '1' : '0';
+					if ( $this->isDisambiguationPage( $pageId ) ) {
+						// Disambiguation pages are not supposed to cite sources, so treat them
+						// like pages with references and don't flag them as having none.
+						$this->metadata[$pageId]['reference'] = '1';
+					} else {
+						// Reference tag (and other tags) have text strings as the value.
+						$this->metadata[$pageId]['reference'] = $this->hasReferenceTag( $text ) ? '1' : '0';
+					}
 				}
 			}
 		}
@@ -75,6 +81,18 @@ class ArticleCompileSnippet extends ArticleCompile {
 		$text = str_replace( [ '{', '}', '[edit]' ], '', $text );
 
 		return $lang->truncateForDatabase( $text, 255 );
+	}
+
+	/**
+	 * Check if a page is marked as a disambiguation page, using the page property
+	 * that the Disambiguator extension sets for __DISAMBIG__.
+	 *
+	 * @param int $pageId
+	 * @return bool
+	 */
+	private function isDisambiguationPage( int $pageId ): bool {
+		$parserOutput = $this->getParserOutputByPageId( $pageId );
+		return $parserOutput && $parserOutput->getPageProperty( 'disambiguation' ) !== null;
 	}
 
 	/**

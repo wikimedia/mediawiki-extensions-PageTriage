@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\PageTriage\Test;
 use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Content\TextContent;
 use MediaWiki\Extension\PageTriage\ArticleCompile\ArticleCompileAfcTag;
+use MediaWiki\Extension\PageTriage\ArticleCompile\ArticleCompileProcessor;
 use MediaWiki\Extension\PageTriage\ArticleMetadata;
 use MediaWiki\Extension\PageTriage\PageTriage;
 use MediaWiki\Extension\PageTriage\PageTriageUtil;
@@ -923,6 +924,39 @@ class ApiPageTriageListTest extends PageTriageTestCase {
 		$list = $this->doApiRequest( [ 'action' => 'pagetriagelist', 'page_id' => $testDraft['id'] ] );
 		$draftInfo = $list[0]['pagetriagelist']['pages'][0];
 		$this->assertSame( 1, $draftInfo['talkpage_feedback_count'] );
+	}
+
+	/**
+	 * @covers \MediaWiki\Extension\PageTriage\ArticleCompile\ArticleCompileSnippet
+	 */
+	public function testDisambiguationPagesAreNotUnreferenced() {
+		// Act like Extension:Disambiguator, which sets this page property for __DISAMBIG__.
+		$this->setTemporaryHook( 'ContentAlterParserOutput', static function ( $content, $title, $parserOutput ) {
+			if ( $content instanceof TextContent && str_contains( $content->getText(), '__DISAMBIG__' ) ) {
+				$parserOutput->setUnsortedPageProperty( 'disambiguation', '' );
+			}
+		} );
+
+		$this->makeMainspacePage( 'UnreferencedArticle', text: 'An article without citations.' );
+		$this->makeMainspacePage( 'UnreferencedDisambiguation', text: "* [[Foo]]\n* [[Bar]]\n__DISAMBIG__" );
+		$convertedId = $this->makeMainspacePage( 'ConvertedToDisambiguation', text: 'An article.' );
+		$listParams = [ 'namespace' => NS_MAIN ];
+
+		$this->assertPages(
+			[ 'UnreferencedArticle', 'ConvertedToDisambiguation' ],
+			$this->getPageTriageList( $listParams + [ 'unreferenced' => '1' ] ),
+			'A disambiguation page is not listed as having no citations'
+		);
+
+		// Turn the article into a disambiguation page and compile its metadata again.
+		$this->editPage( 'ConvertedToDisambiguation', "* [[Foo]]\n__DISAMBIG__" );
+		ArticleCompileProcessor::newFromPageId( [ $convertedId ] )->compileMetadata();
+
+		$this->assertPages(
+			[ 'UnreferencedArticle' ],
+			$this->getPageTriageList( $listParams + [ 'unreferenced' => '1' ] ),
+			'An article turned into a disambiguation page is no longer listed as having no citations'
+		);
 	}
 
 	/**
