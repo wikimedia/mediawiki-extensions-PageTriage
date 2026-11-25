@@ -38,7 +38,7 @@ describe( 'TagToolView', () => {
 		const tagsOptions = { all: {} };
 		const toolbar = new TagToolView( { tagsOptions, eventBus, model } );
 		return toolbar.talkPageNote( 'foo' ).then( () => {
-			expect( actionQueue.runAndRefresh ).toBeCalled();
+			expect( actionQueue.runAndRefresh ).toHaveBeenCalled();
 		} );
 	} );
 
@@ -78,7 +78,7 @@ describe( 'TagToolView', () => {
 		toolbar.selectedTag = selectedTags;
 
 		return toolbar.submit().then( () => {
-			expect( applyTags ).toBeCalledWith( '#REDIRECT [[Hello]]\n{{Redirect category shell|\n{{R from initialism}}\n}}', [ 'r from initialism' ] );
+			expect( applyTags ).toHaveBeenCalledWith( '#REDIRECT [[Hello]]\n{{Redirect category shell|\n{{R from initialism}}\n}}', [ 'r from initialism' ] );
 		} );
 	} );
 
@@ -142,7 +142,7 @@ describe( 'TagToolView', () => {
 		};
 
 		return toolbar.submit().then( () => {
-			expect( applyTags ).toBeCalledWith(
+			expect( applyTags ).toHaveBeenCalledWith(
 				'{{Multiple issues|\n{{disputed|date=today}}\n{{linkrot|date=today}}\n}}\n\nThis is a page.\n',
 				[ 'disputed', 'linkrot' ]
 			);
@@ -208,7 +208,7 @@ describe( 'TagToolView', () => {
 		};
 
 		return toolbar.submit().then( () => {
-			expect( applyTags ).toBeCalledWith(
+			expect( applyTags ).toHaveBeenCalledWith(
 				'{{Multiple issues|\n{{advert|date=today}}\n{{all plot|date=today}}\n{{Disputed}}\n}}\ntest\n',
 				[ 'advert', 'all plot' ]
 			);
@@ -260,7 +260,7 @@ describe( 'TagToolView', () => {
 		};
 
 		return toolbar.submit().then( () => {
-			expect( applyTags ).toBeCalledWith(
+			expect( applyTags ).toHaveBeenCalledWith(
 				'{{Multiple issues|\n{{advert|date=today}}\n{{all plot|date=today}}\n{{disputed|date=today}}\n}}\n\nThis is a page.\n',
 				[ 'disputed' ]
 			);
@@ -300,7 +300,7 @@ describe( 'TagToolView', () => {
 		};
 
 		return toolbar.submit().then( () => {
-			expect( applyTags ).toBeCalledWith(
+			expect( applyTags ).toHaveBeenCalledWith(
 				'#REDIRECT [[Hello]]\n{{Redirect category shell|\n{{R from initialism}}\n{{R from move}}\n}}',
 				[ 'r from initialism' ]
 			);
@@ -403,7 +403,7 @@ describe( 'TagToolView', () => {
 		};
 
 		return toolbar.submit().then( () => {
-			expect( applyTags ).toBeCalledWith(
+			expect( applyTags ).toHaveBeenCalledWith(
 				'{{Multiple issues|\n{{advert|date=today}}\n{{Disputed}}\n}}\ntest\n',
 				[ 'advert' ]
 			);

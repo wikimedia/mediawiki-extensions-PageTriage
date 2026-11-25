@@ -4,18 +4,17 @@ describe( 'showIp.js', () => {
 		const deferred = $.Deferred();
 		getIpAddress( '~2025-3939', '', deferred, 5 );
 
-		deferred.promise().then( ( ipResult ) => {
+		return deferred.promise().then( ( ipResult ) => {
 			expect( ipResult ).toEqual( '127.0.0.1' );
 		} );
 	} );
 
 	test( 'getRevisionById', () => {
-		const deferred = $.Deferred();
 		class Api {
 			get() {
 				return Promise.resolve( { query: { pages: [ {
 					revisions: [ {
-						revid: '1'
+						revid: 1
 					} ]
 				} ]
 				}
@@ -25,14 +24,12 @@ describe( 'showIp.js', () => {
 
 		global.mw.Api = Api;
 		const api = new mw.Api();
-		getRevisionId( 'any title', api, deferred );
-		deferred.promise().then( ( { revid } ) => {
+		return getRevisionId( 'any title', api ).then( ( revid ) => {
 			expect( revid ).toEqual( 1 );
 		} );
 	} );
 
 	test( 'getRevisionById when no pages', () => {
-		const deferred = $.Deferred();
 		class Api {
 			get() {
 				return Promise.resolve( { query: { pages: [ ] } } );
@@ -41,14 +38,12 @@ describe( 'showIp.js', () => {
 
 		global.mw.Api = Api;
 		const api = new mw.Api();
-		getRevisionId( 'any title', api, deferred );
-		deferred.promise().then( ( { revid } ) => {
+		return getRevisionId( 'any title', api ).then( ( revid ) => {
 			expect( revid ).toEqual( undefined );
 		} );
 	} );
 
 	test( 'getRevisionById when no revisions', () => {
-		const deferred = $.Deferred();
 		class Api {
 			get() {
 				return Promise.resolve( { query: { pages: [ {
@@ -60,8 +55,7 @@ describe( 'showIp.js', () => {
 
 		global.mw.Api = Api;
 		const api = new mw.Api();
-		getRevisionId( 'any title', api, deferred );
-		deferred.promise().then( ( { revid } ) => {
+		return getRevisionId( 'any title', api ).then( ( revid ) => {
 			expect( revid ).toEqual( undefined );
 		} );
 	} );

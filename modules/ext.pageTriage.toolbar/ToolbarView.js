@@ -109,6 +109,7 @@ const ToolbarView = Backbone.View.extend( {
 			return { left: left, top: top };
 		}
 		// make it draggable
+		// eslint-disable-next-line no-jquery/no-jquery-ui
 		$( '#mwe-pt-toolbar' ).draggable( {
 			start: function ( _event, ui ) {
 				$( this ).data( 'startPosition', ui.position );
