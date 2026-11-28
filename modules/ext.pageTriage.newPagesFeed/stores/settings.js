@@ -244,7 +244,9 @@ module.exports = {
 
 				// NPP-specific settings
 				if ( this.params.mode === 'npp' ) {
-					this.immediate.nppSortDir = this.params.dir;
+					// The default parameters have no 'dir', so keep the default
+					// sort until one has been chosen (T365099)
+					this.immediate.nppSortDir = this.params.dir || defaultImmediate.nppSortDir;
 					this.unsaved.nppIncludeReviewed = !!this.params.showreviewed;
 					this.unsaved.nppIncludeUnreviewed = !!this.params.showunreviewed;
 					this.unsaved.nppIncludeNominated = !!this.params.showdeleted;
@@ -256,7 +258,7 @@ module.exports = {
 					this.dateParamsToFilters( this.unsaved.nppDate );
 				// AFC-specific settings
 				} else {
-					this.immediate.afcSortDir = this.params.dir;
+					this.immediate.afcSort = this.params.dir || defaultImmediate.afcSort;
 					this.unsaved.afcSubmissionState = this.afcStateParamToFilter();
 					this.afcParamsToFilters();
 					this.oresParamsToFilters( this.unsaved.afcPossibleIssues,
