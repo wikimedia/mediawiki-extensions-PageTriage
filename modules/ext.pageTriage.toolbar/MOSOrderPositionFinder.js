@@ -422,15 +422,22 @@ class MOSOrderPositionFinder {
 	getPositionOfClosestSection( section ) {
 		const sectionKey = this.arraySearch( this.sectionOrder, section );
 
-		// scan until you find a section that is not -1
-		// can scan in either direction. I chose to scan down.
+		// The missing section belongs above every section that comes after it in
+		// MOS:ORDER, so use the earliest of their positions. The first one found is
+		// not enough when the page is out of order, for example an infobox below the
+		// lead (T443834).
+		let closestPosition;
 		for ( let i = sectionKey; i < this.sectionOrder.length; i++ ) {
 			const sectionKey2 = this.sectionOrder[ i ];
 			const sectionPosition = this.sectionStartPositions[ sectionKey2 ];
-			if ( sectionPosition !== -1 ) {
-				return sectionPosition;
+			if (
+				sectionPosition !== -1 &&
+				( closestPosition === undefined || sectionPosition < closestPosition )
+			) {
+				closestPosition = sectionPosition;
 			}
 		}
+		return closestPosition;
 	}
 }
 

@@ -122,6 +122,19 @@ describe( 'MOSOrderPositionFinder', () => {
 			) ).toBe( '{{notability}}\n\n{{Use_New_Zealand_English}}\n\nLead.\n' );
 		} );
 
+		test( 'inserts maintenance tags at the top when the infobox is below the lead', () => {
+			// T443834: the first section found after maintenanceTags was the infobox,
+			// which on this page comes after the first paragraph
+			expect( finder.insertAtSection(
+				'Lead.\n\n{{Infobox Hindu temple|name=Temple}}\n\n== History ==\nText.',
+				'{{Notability|date=November 2026}}',
+				'maintenanceTags'
+			) ).toBe(
+				'{{Notability|date=November 2026}}\n\nLead.\n\n' +
+				'{{Infobox Hindu temple|name=Temple}}\n\n== History ==\nText.\n'
+			);
+		} );
+
 		test( 'inserts infobox after AfC HTML comments, not inside them', () => {
 			const wikicode = '{{AfC Comment}}<!-- do not remove this line-->\n\nLead\n';
 			expect( finder.insertAtSection( wikicode, '{{Speciesbox}}', 'infoboxes' ) ).toBe(
