@@ -176,7 +176,7 @@ class Hooks implements
 
 	/** @inheritDoc */
 	public function onRevisionFromEditComplete( $wikiPage, $rev, $baseID, $user, &$tags ) {
-		// Check if a page is created from a redirect page, then insert into it PageTriage Queue
+		// Check if a page with content replaced a redirect page or vice versa, then insert into it PageTriage Queue
 		// Note: Page will be automatically marked as triaged for users with autopatrol right
 		if ( !in_array( $wikiPage->getTitle()->getNamespace(), PageTriageUtil::getNamespaces() ) ) {
 			return;
@@ -190,11 +190,9 @@ class Hooks implements
 					return;
 				}
 
-				$wasRedirectBecameArticle = !$wikiPage->isRedirect() &&
-					$prevRevRecord->getContent( SlotRecord::MAIN )->isRedirect();
-				$wasArticleBecameRedirect = $wikiPage->isRedirect() &&
-					!$prevRevRecord->getContent( SlotRecord::MAIN )->isRedirect();
-				if ( $wasRedirectBecameArticle || $wasArticleBecameRedirect ) {
+				$previous = $prevRevRecord->getContent( SlotRecord::MAIN )?->isRedirect() ?? false;
+				$now = $wikiPage->isRedirect();
+				if ( $previous !== $now ) {
 					// Add item to queue, if it's not already there.
 					$this->addToPageTriageQueue(
 						$wikiPage->getId(),
