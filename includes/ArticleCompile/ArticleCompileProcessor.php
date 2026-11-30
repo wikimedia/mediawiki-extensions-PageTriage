@@ -21,6 +21,17 @@ use Wikimedia\Stats\StatsFactory;
  * Compiling metadata for articles
  */
 class ArticleCompileProcessor {
+	private const COMPONENT_CLASS = [
+		'BasicData' => ArticleCompileBasicData::class,
+		'LinkCount' => ArticleCompileLinkCount::class,
+		'CategoryCount' => ArticleCompileCategoryCount::class,
+		'Snippet' => ArticleCompileSnippet::class,
+		'UserData' => ArticleCompileUserData::class,
+		'DeletionTag' => ArticleCompileDeletionTag::class,
+		'AfcTag' => ArticleCompileAfcTag::class,
+		'Recreated' => ArticleCompileRecreated::class,
+	];
+
 	/** @var string[] */
 	protected $component;
 
@@ -76,18 +87,9 @@ class ArticleCompileProcessor {
 	private function __construct( $pageIds, StatsFactory $statsFactory ) {
 		$this->pageIds = $pageIds;
 
-		$this->component = [
-			'BasicData' => 'off',
-			'LinkCount' => 'off',
-			'CategoryCount' => 'off',
-			'Snippet' => 'off',
-			'UserData' => 'off',
-			'DeletionTag' => 'off',
-			'AfcTag' => 'off',
-			'Recreated' => 'off',
-		];
-		// default to use master database for data compilation
-		foreach ( $this->component as $key => $value ) {
+		foreach ( self::COMPONENT_CLASS as $key => $value ) {
+			$this->component[$key] = 'off';
+			// default to use master database for data compilation
 			$this->componentDb[$key] = DB_PRIMARY;
 		}
 
@@ -283,8 +285,7 @@ class ArticleCompileProcessor {
 		foreach ( $this->component as $key => $val ) {
 			if ( $val === 'on' ) {
 				$startTime = microtime( true );
-				$compClass = 'MediaWiki\Extension\PageTriage\ArticleCompile\ArticleCompile' . $key;
-				/** @var ArticleCompile $comp */
+				$compClass = self::COMPONENT_CLASS[$key];
 				$comp = new $compClass( $this->pageIds, $this->componentDb[$key], $this->articles,
 					$this->linksUpdates
 				);
