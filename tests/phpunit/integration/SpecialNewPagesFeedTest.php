@@ -4,7 +4,6 @@ namespace MediaWiki\Extension\PageTriage\Test;
 use MediaWiki\Block\DatabaseBlock;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\PageTriage\SpecialNewPagesFeed;
-use MediaWiki\Request\FauxRequest;
 use MediaWiki\Tests\Specials\SpecialPageTestBase;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
@@ -67,13 +66,8 @@ class SpecialNewPagesFeedTest extends SpecialPageTestBase {
 		$newPage = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title );
 		$newPage2 = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title2 );
 
-		$tempUser = $mediaWikiServices
-			->getTempUserCreator()
-			->create( null, new FauxRequest() )
-			->getUser();
-
-		$this->editPage( $newPage, "some content", NS_MAIN, $tempUser );
-		$this->editPage( $newPage2, "some content", NS_MAIN, $tempUser );
+		$this->editPage( $newPage, "some content" );
+		$this->editPage( $newPage2, "some content" );
 
 		// user has checkuser-temporary-account-no-preference permission
 		$testAuthority = $this->mockRegisteredAuthorityWithPermissions(
@@ -95,13 +89,8 @@ class SpecialNewPagesFeedTest extends SpecialPageTestBase {
 		$newPage = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title );
 		$newPage2 = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title2 );
 
-		$tempUser = $mediaWikiServices
-			->getTempUserCreator()
-			->create( null, new FauxRequest() )
-			->getUser();
-
-		$this->editPage( $newPage, "some content", NS_MAIN, $tempUser );
-		$this->editPage( $newPage2, "some content", NS_MAIN, $tempUser );
+		$this->editPage( $newPage, "some content" );
+		$this->editPage( $newPage2, "some content" );
 
 		// user has no permissions
 		$testAuthority = $this->mockRegisteredAuthorityWithPermissions(
@@ -123,13 +112,8 @@ class SpecialNewPagesFeedTest extends SpecialPageTestBase {
 		$newPage = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title );
 		$newPage2 = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title2 );
 
-		$tempUser = $mediaWikiServices
-			->getTempUserCreator()
-			->create( null, new FauxRequest() )
-			->getUser();
-
-		$this->editPage( $newPage, "some content", NS_MAIN, $tempUser );
-		$this->editPage( $newPage2, "some content", NS_MAIN, $tempUser );
+		$this->editPage( $newPage, "some content" );
+		$this->editPage( $newPage2, "some content" );
 
 		// user has all permissions but is blocked
 		$block = $this->createMock( DatabaseBlock::class );
@@ -154,13 +138,8 @@ class SpecialNewPagesFeedTest extends SpecialPageTestBase {
 		$newPage = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title );
 		$newPage2 = $mediaWikiServices->getWikiPageFactory()->newFromTitle( $title2 );
 
-		$tempUser = $mediaWikiServices
-			->getTempUserCreator()
-			->create( null, new FauxRequest() )
-			->getUser();
-
-		$this->editPage( $newPage, "some content", NS_MAIN, $tempUser );
-		$this->editPage( $newPage2, "some content", NS_MAIN, $tempUser );
+		$this->editPage( $newPage, "some content" );
+		$this->editPage( $newPage2, "some content" );
 
 		// user has checkuser-temporary-account permissions
 		// but user options not enabled
