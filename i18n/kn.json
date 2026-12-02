@@ -3,9 +3,21 @@
 		"authors": [
 			"Anzx",
 			"Ashay vb",
+			"Srf123",
 			"~aanzx"
 		]
 	},
+	"pagetriage-categories": "$1 {{PLURAL:$1|ವರ್ಗ|ವರ್ಗಗಳು}}",
 	"pagetriage-articleinfo-byline-hidden-username": "ಈ ಪುಟವನ್ನು $1ನಲ್ಲಿ ರಚಿಸಲಾಗಿದೆ",
-	"log-action-filter-pagetriage-curation-delete": "ಅಳಿಸಲಾಗುತ್ತಿದೆ"
+	"pagetriage-filter-article": "ಲೇಖನ",
+	"pagetriage-filter-ns-all": "ಎಲ್ಲಾ",
+	"pagetriage-filter-stat-all": "ಎಲ್ಲಾ",
+	"pagetriage-filter-stat-namespace": "ನಾಮವರ್ಗ",
+	"pagetriage-tags-param-article-label": "ಲೇಖನ:",
+	"pagetriage-tags-param-date-label": "ದಿನಾಂಕ:",
+	"pagetriage-tags-param-free-yes-label": "ಹೌದು",
+	"pagetriage-tags-param-free-no-label": "ಇಲ್ಲ",
+	"log-action-filter-pagetriage-curation-delete": "ಅಳಿಸಲಾಗುತ್ತಿದೆ",
+	"pagetriage-info-history-header": "ಇತಿಹಾಸ",
+	"pagetriage-toolbar-learn-more": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ »"
 }
