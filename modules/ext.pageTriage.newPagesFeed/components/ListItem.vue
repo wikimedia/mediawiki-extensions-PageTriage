@@ -555,7 +555,7 @@ html.skin-theme-clientpref-night {
 }
 
 .cdx-icon.mwe-vue-pt-page-status-autoreviewed {
-	color: @color-visited;
+	color: @color-link--visited;
 }
 /* the article snippet */
 .mwe-vue-pt-snippet {
