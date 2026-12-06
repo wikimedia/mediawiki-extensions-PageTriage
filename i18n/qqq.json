@@ -226,6 +226,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "Deletion tag option messages",
 	"pagetriage-del-tags-prod-notify-topic-title": "Deletion tag option messages",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Deletion tag option messages",
+	"pagetriage-del-talk-page-notify-summary": "Edit summary of the notice left on the page creator's talk page when a page is nominated for deletion and the notice template adds its own heading.\n\nParameters:\n* $1 - the title of the nominated page",
 	"pagetriage-feedback-from-new-page-review-process-title": "Used as topic title in a toolbar with Javascript",
 	"pagetriage-feedback-from-new-page-review-process-message": "Used as message to post on article talk page when note is sent to a page's creator. \n* $1 is the sent note.\n{{doc-PageTriage}}",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Used as topic title in a toolbar with JavaScript",

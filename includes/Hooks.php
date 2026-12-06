@@ -636,7 +636,8 @@ class Hooks implements
 				'pagetriage-feedback-from-new-page-review-process-message',
 				'pagetriage-note-sent-talk-page-notify-topic-title',
 				'pagetriage-note-sent-talk-page-notify-topic-title-reviewer',
-				'pagetriage-tags-talk-page-notify-topic-title'
+				'pagetriage-tags-talk-page-notify-topic-title',
+				'pagetriage-del-talk-page-notify-summary'
 			],
 			$config->get( 'PageTriageDeletionTagsOptionsContentLanguageMessages' )
 		);

@@ -83,6 +83,45 @@ describe( 'DeleteToolView', () => {
 		} );
 	} );
 
+	test( 'notifyUser gives an edit summary when the notice adds its own heading', () => {
+		const post = jest.fn().mockResolvedValue();
+		const create = jest.spyOn( mw.messagePoster.factory, 'create' ).mockResolvedValue( { post } );
+		// silent: the change event would format metadata, which needs moment
+		model.set( 'user_name', 'Creator', { silent: true } );
+		model.set( 'creator_user_talk_page', 'User talk:Creator', { silent: true } );
+		const toolbar = new DeleteToolView( { eventBus, model } );
+		toolbar.selectedTag.tagKey = {
+			usesSubpages: false,
+			talkpagenotiftpl: 'Db-foreign-notice'
+		};
+
+		return toolbar.notifyUser( { tagCount: 1, tagKey: 'tagKey' } ).then( () => {
+			expect( post ).toHaveBeenCalledWith( '', '{{subst:Db-foreign-notice|PageName}}',
+				{ tags: 'pagetriage', summary: '<message>' } );
+			create.mockRestore();
+		} );
+	} );
+
+	test( 'notifyUser leaves the summary to the topic title when there is one', () => {
+		const post = jest.fn().mockResolvedValue();
+		const create = jest.spyOn( mw.messagePoster.factory, 'create' ).mockResolvedValue( { post } );
+		// silent: the change event would format metadata, which needs moment
+		model.set( 'user_name', 'Creator', { silent: true } );
+		model.set( 'creator_user_talk_page', 'User talk:Creator', { silent: true } );
+		const toolbar = new DeleteToolView( { eventBus, model } );
+		toolbar.selectedTag.tagKey = {
+			usesSubpages: false,
+			talkpagenotiftopictitle: 'pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title',
+			talkpagenotiftpl: 'Db-author-notice-NPF'
+		};
+
+		return toolbar.notifyUser( { tagCount: 1, tagKey: 'tagKey' } ).then( () => {
+			expect( post ).toHaveBeenCalledWith( '<message>', '{{subst:Db-author-notice-NPF|PageName}}',
+				{ tags: 'pagetriage' } );
+			create.mockRestore();
+		} );
+	} );
+
 	test( 'tagPage inserts deletion tags after a short description', () => {
 		const postWithToken = jest.spyOn( mw.Api.prototype, 'postWithToken' )
 			.mockResolvedValue( {} );

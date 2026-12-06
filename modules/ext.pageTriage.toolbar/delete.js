@@ -1088,7 +1088,13 @@ module.exports = ToolView.extend( {
 					this.model.get( 'creator_user_talk_page' )
 				)
 			);
-			return messagePosterPromise.then( ( messagePoster ) => messagePoster.post( topicTitle, template, { tags: 'pagetriage' } ) ).catch( () => {
+			const postOptions = { tags: 'pagetriage' };
+			if ( !topicTitle ) {
+				// The notice template adds its own heading, so there is no topic title
+				// that could serve as the edit summary (T414521)
+				postOptions.summary = contentLanguageMessage( 'pagetriage-del-talk-page-notify-summary', pageName ).text();
+			}
+			return messagePosterPromise.then( ( messagePoster ) => messagePoster.post( topicTitle, template, postOptions ) ).catch( () => {
 				throw new Error( mw.msg( 'pagetriage-del-talk-page-notify-error' ) );
 			} );
 		}
