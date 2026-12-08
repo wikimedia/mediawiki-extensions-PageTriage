@@ -926,6 +926,22 @@
 					"multiple": true
 				},
 
+				"blpunreferenced": {
+					"label": "No references (BLP)",
+					"tag": "BLP unreferenced",
+					"desc": "This page about a living person (BLP) has no references at all.",
+					"params": {
+						"date": {
+							"label": "Date:",
+							"input": "automated",
+							"type": "hidden",
+							"value": "{{subst:CURRENTMONTHNAME}} {{subst:CURRENTYEAR}}"
+						}
+					},
+					"position": "top",
+					"multiple": true
+				},
+
 				"originalresearch": {
 					"label": "Original research",
 					"tag": "original research",
