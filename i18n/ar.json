@@ -220,7 +220,7 @@
 	"log-name-pagetriage-curation": "سجل مراجعة الصفحة",
 	"log-description-pagetriage-curation": "هذا سجل للإجراءات التي تم اتخاذها باستخدام شريط أدوات تنظيم الصفحة.",
 	"logentry-pagetriage-curation-reviewed": "$1 {{GENDER:$2|علم|علمت}} $3 كمراجعة",
-	"logentry-pagetriage-curation-reviewed-redirect": "$1 {{GENDER:$2| marked}} إعادة التوجيه $3 كما تمت مراجعتها",
+	"logentry-pagetriage-curation-reviewed-redirect": "$1 {{GENDER:$2| marked}} تحويلة $3 وروجعت",
 	"logentry-pagetriage-curation-reviewed-article": "$1 {{GENDER:$2| marked}} المقال $3 كما تمت مراجعته",
 	"logentry-pagetriage-curation-unreviewed": "$1 {{GENDER:$2|علم|علمت}} $3 كغير مراجعة",
 	"logentry-pagetriage-curation-unreviewed-redirect": "$1 {{GENDER:$2| تم وضع علامة}} على إعادة التوجيه $3 على أنها غير مراجعة",
