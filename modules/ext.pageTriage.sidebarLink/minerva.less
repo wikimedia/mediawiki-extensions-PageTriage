@@ -1,0 +1,8 @@
+@import 'mediawiki.skin.variables.less';
+@import 'mediawiki.mixins.less';
+
+// Minerva shows an icon in front of links added with mw.util.addPortletLink,
+// but the icon has no image unless it is defined for the link's id.
+.minerva-icon-portletlink-p-pagetriage-enqueue {
+	.cdx-mixin-css-icon( @cdx-icon-article-check, @color-subtle );
+}

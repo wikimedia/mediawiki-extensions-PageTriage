@@ -715,6 +715,9 @@
 				"enqueue.js",
 				"unreview.js"
 			],
+			"skinStyles": {
+				"minerva": "minerva.less"
+			},
 			"messages": [
 				"pagetriage-enqueue-title",
 				"pagetriage-enqueue-tooltip",
