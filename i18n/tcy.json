@@ -8,5 +8,6 @@
 	},
 	"pagetriage-filter-stat-bots": "ಬಾಟ್‍ಲೆ ಮೂಲಕೊ",
 	"pagetriage-info-help": "ಸಕಾಯೊ",
-	"pagetriage-toolbar-linktext": "ತೆರೆಯಿನ ಪುಟೊತ ಪಾಲನೆ"
+	"pagetriage-toolbar-linktext": "ತೆರೆಯಿನ ಪುಟೊತ ಪಾಲನೆ",
+	"pagetriage-thank-link": "{{GENDER:$1|{{GENDER:$2|ಸೊಲ್ಮೆಲು}}}}"
 }
