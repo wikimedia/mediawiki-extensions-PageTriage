@@ -15,7 +15,7 @@ use MediaWiki\Parser\ParserOutput;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Title\Title;
-use MWTimestamp;
+use MediaWiki\Utils\MWTimestamp;
 use ReflectionMethod;
 
 /**
