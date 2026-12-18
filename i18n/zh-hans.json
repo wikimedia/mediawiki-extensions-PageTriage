@@ -235,6 +235,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "您的条目的快速删除",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|建议删除]][[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "有关[[$1]]的删除讨论",
+	"pagetriage-del-talk-page-notify-summary": "通知作者[[$1]]的删除提名",
 	"pagetriage-feedback-from-new-page-review-process-title": "来自新页面审核流程的反馈",
 	"pagetriage-feedback-from-new-page-review-process-message": "在审核本条目时，我为创作者/往后的审核者留下了以下反馈： $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "{{GENDER:|您}}所建立的页面（$1）已被审核！",

@@ -99,6 +99,7 @@
 	"pagetriage-tags-title": "टैग जोड़ीं",
 	"pagetriage-tags-cat-all-label": "सगरी टैग",
 	"pagetriage-tags-tooltip": "एह पन्ना में सुधार के गुंजाइश बतावे वाला टैग जोड़ीं",
+	"pagetriage-del-talk-page-notify-summary": "पन्ना बनावेवाला के [[$1]] के हटावे की नामांकन के सूचना",
 	"pagetriage-tags-param-article-label": "लेख:",
 	"pagetriage-tags-param-date-label": "तिथी:",
 	"pagetriage-tags-param-free-yes-label": "जी",

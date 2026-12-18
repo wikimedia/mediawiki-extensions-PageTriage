@@ -200,6 +200,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "당신의 문서의 빠른 삭제",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[$1]]의 [[Wikipedia:Proposed deletion|제안한 삭제]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "[[$1]]의 삭제 토론",
+	"pagetriage-del-talk-page-notify-summary": "[[$1]]에 대한 삭제 선정의 저자 알림",
 	"pagetriage-feedback-from-new-page-review-process-title": "새 문서 검토 프로세스로 부터의 피드백",
 	"pagetriage-feedback-from-new-page-review-process-message": "이 글을 검토하면서 작성자/향후 검토자들에게 다음과 같은 피드백을 남겼습니다: $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "{{GENDER:|당신}}이 시작한 문서($1)가 검토되었습니다!",

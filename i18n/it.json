@@ -151,6 +151,7 @@
 	"pagetriage-tags-title": "Aggiungi etichette",
 	"pagetriage-tags-cat-all-label": "Tutte le etichette",
 	"pagetriage-tags-tooltip": "Aggiungere i tag per indicare le aree di miglioramento per questa pagina",
+	"pagetriage-del-talk-page-notify-summary": "Sto notificando all'autore la proposta di cancellazione di [[$1]]",
 	"pagetriage-tags-param-article-label": "Voce:",
 	"pagetriage-tags-param-date-label": "Data:",
 	"pagetriage-tags-param-free-yes-label": "Sì",

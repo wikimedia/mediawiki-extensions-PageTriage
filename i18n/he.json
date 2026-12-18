@@ -208,6 +208,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "מחיקה מהירה של הערך שלך",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|מחיקה מוצעת]] של [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "דיון מחיקה על [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "שליחת הודעה למחבר ההעמדה למחיקה של [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "משוב מתהליך סקירת דפים חדש",
 	"pagetriage-feedback-from-new-page-review-process-message": "השארתי את המשוב הבא ליוצר/סוקרים עתידיים בזמן סקירת הערך הזה: $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "דף {{GENDER:|שהתחלת}} ($1) נסקר!",

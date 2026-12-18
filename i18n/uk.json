@@ -184,6 +184,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "Номінація на швидке вилучення сторінки $1",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Запропоноване вилучення]] сторінки [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Обговорення щодо вилучення сторінки [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "Сповіщення автора про висунення на вилучення сторінки  [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "Відгуки на процес перевірки нових сторінок",
 	"pagetriage-feedback-from-new-page-review-process-message": "Я залишив/ла такий відгук для творця/майбутніх перевіряльників при перевірці цієї статті: $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Сторінку, яку {{GENDER:|Ви}} започаткували ($1), було перевірено!",

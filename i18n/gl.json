@@ -206,6 +206,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "Borrado rápido do teu artigo",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Proposta de borrado]] de «[[$1]]»",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Conversa asociada ó borrado de «[[$1]]»",
+	"pagetriage-del-talk-page-notify-summary": "Notifícase ao autor de que \"[[$1]]\" está marcada para borrar",
 	"pagetriage-feedback-from-new-page-review-process-title": "Comentarios sobre o proceso de revisión das páxinas novas",
 	"pagetriage-feedback-from-new-page-review-process-message": "Deixei os seguintes comentarios para o creador/futuros revisores mentres revisaba este artigo: $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Alguén revisou unha páxina que {{GENDER:|iniciaches}} ($1)!",

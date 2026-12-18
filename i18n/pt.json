@@ -192,6 +192,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "Nomeação para eliminação rápida de $1",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Eliminação proposta]] de [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Discussão da eliminação de [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "A notificar o autor a marcação para eliminação de [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "Comentários do processo de revisão de nova página",
 	"pagetriage-feedback-from-new-page-review-process-message": "Deixei o seguinte comentário para o criador e futuros revisores ao rever este artigo: $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Uma página iniciada por {{GENDER:|si}} ($1) foi revista!",

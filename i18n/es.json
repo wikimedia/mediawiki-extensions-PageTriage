@@ -206,6 +206,7 @@
 	"pagetriage-tags-tooltip": "Añade etiquetas para señalar áreas a mejorar para esta página",
 	"pagetriage-tags-quickfilter-label": "Lista de etiquetas de filtro:",
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "Solicitud de borrado rápido para $1",
+	"pagetriage-del-talk-page-notify-summary": "Notificando al autor la nominación de borrado de [[$1]]",
 	"pagetriage-note-sent-talk-page-notify-topic-title": "{{GENDER:|Te}} he enviado una nota sobre una página que {{GENDER:|has}} iniciado",
 	"pagetriage-tags-param-article-label": "Artículo:",
 	"pagetriage-tags-param-date-label": "Fecha:",

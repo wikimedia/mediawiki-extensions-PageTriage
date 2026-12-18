@@ -190,6 +190,7 @@
 	"pagetriage-tags-tooltip": "برای نشان دادن زمینه‌های بهبود این صفحه، برچسب‌ها را بیفزایید",
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "نامزدی حذف سریع $1",
 	"pagetriage-del-tags-xfd-notify-topic-title": "بحث حذف دربارۀ [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "اطلاع‌رسانی به نویسنده در خصوص نامزدی حذف [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "بازخورد از فرآیند بازبینی صفحۀ تازه",
 	"pagetriage-feedback-from-new-page-review-process-message": "من بازخورد زیر را گذاشتم برای ایجادکننده/بازبین‌کنندگان آینده وقتی که این مقاله را بازبینی می‌کنند: $1.",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "یک صفحه‌ای که {{GENDER:|شما}} آغاز کردید ($1) بازبینی شده است!",

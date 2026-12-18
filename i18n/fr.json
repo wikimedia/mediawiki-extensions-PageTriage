@@ -222,6 +222,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "Suppression immédiate de votre article",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Suppression proposée]] de [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Discussion concernant la suppression de [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "Notifier l'auteur de la proposition de suppression pour [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "Avis sur le processus de relecture de nouvelle page",
 	"pagetriage-feedback-from-new-page-review-process-message": "J’ai laissé le commentaire suivant pour le créateur et les futurs relecteurs lors de la relecture de cet article : $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Une page que {{GENDER:|}}vous avez commencée ($1) a été relue !",

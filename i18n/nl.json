@@ -218,6 +218,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-without-article-name": "Snelle verwijdering van uw pagina",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Voorgestelde verwijdering]] van [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Verwijderingsdiscussie over [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "De auteur wordt op de hoogste gesteld voor de verwijderingsnominatie van [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "Terugkoppeling van het beoordelingsproces voor een nieuwe pagina",
 	"pagetriage-feedback-from-new-page-review-process-message": "Ik heb de volgende terugkoppeling achtergelaten voor de maker entoekomstige beoordelaars tijdens het beoordelen van deze pagina: $1",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Een pagina die u gestart hebt ($1) is beoordeeld!",

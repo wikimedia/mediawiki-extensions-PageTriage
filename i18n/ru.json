@@ -185,6 +185,7 @@
 	"pagetriage-tags-cat-all-label": "Все теги",
 	"pagetriage-tags-tooltip": "Добавьте теги, чтобы обозначить области страницы, которые нуждаются в улучшении",
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "Номинация на быстрое удаление $1",
+	"pagetriage-del-talk-page-notify-summary": "Уведомить автора о выставлении на удаление статьи [[$1]]",
 	"pagetriage-tags-param-article-label": "Статья:",
 	"pagetriage-tags-param-date-label": "Дата:",
 	"pagetriage-tags-param-free-yes-label": "Да",

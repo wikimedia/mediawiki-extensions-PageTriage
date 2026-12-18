@@ -185,6 +185,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "Schnelllöschvorschlag für $1",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Löschvorschlag]] für [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Löschdiskussion zu [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "Den Autor über den Löschantrag für die Seite [[$1]] informiert.",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "Eine Seite, die {{GENDER:|du}} angefangen hast ($1), wurde überprüft!",
 	"pagetriage-mark-unmark-talk-page-notify-topic-title": "Ich habe eine Seite als ungeprüft markiert, die {{GENDER:|du}} kuratiert hast.",
 	"pagetriage-tags-param-article-label": "Artikel:",

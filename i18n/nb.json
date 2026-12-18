@@ -177,6 +177,7 @@
 	"pagetriage-del-tags-speedy-deletion-nomination-notify-topic-title": "Hurtigslettnominasjon av $1",
 	"pagetriage-del-tags-prod-notify-topic-title": "[[Wikipedia:Proposed deletion|Foreslått sletting]] av [[$1]]",
 	"pagetriage-del-tags-xfd-notify-topic-title": "Slettediskusjon om [[$1]]",
+	"pagetriage-del-talk-page-notify-summary": "Varsle oppretter om slettenominering av [[$1]]",
 	"pagetriage-feedback-from-new-page-review-process-title": "Tilbakemelding fra prosessen for gjennomgang av nye sider",
 	"pagetriage-feedback-from-new-page-review-process-message": "Jeg la igjen følgende tilbakemelding til oppretteren og de som går gjennom artikkelen i framtida: $1.",
 	"pagetriage-mark-mark-talk-page-notify-topic-title": "En side {{GENDER:|du}} startet ($1) har blitt gjennomgått!",
