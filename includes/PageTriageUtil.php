@@ -6,7 +6,7 @@ use Exception;
 use MediaWiki\Block\DatabaseBlock;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Extension\PageTriage\Api\ApiPageTriageList;
 use MediaWiki\Extension\PageTriage\ArticleCompile\ArticleCompileAfcTag;
 use MediaWiki\Linker\LinksMigration;
@@ -786,7 +786,7 @@ class PageTriageUtil {
 	 */
 	public static function getLinkCount( LinksMigration $linksMigration, int $pageId, int $limit = 51 ): int {
 		[ $blNamespace, $blTitle ] = $linksMigration->getTitleFields( 'pagelinks' );
-		$dbr = self::getReplicaConnection( PageLinksTable::VIRTUAL_DOMAIN );
+		$dbr = self::getReplicaConnection( VirtualDomains::LINKS );
 		$queryInfo = $linksMigration->getQueryInfo( 'pagelinks', 'pagelinks' );
 		$res = $dbr->newSelectQueryBuilder()
 			->select( '1' )
