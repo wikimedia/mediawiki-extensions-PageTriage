@@ -405,18 +405,20 @@ class Hooks implements
 			return true;
 		}
 
+		$callback = function () use ( $pageId ) {
+			// The ptrp_created field is equivalent to creation_date
+			// property set during article metadata compilation.
+			$queueRecord = $this->queueLookup->getByPageId( $pageId );
+			return $queueRecord instanceof QueueRecord ? $queueRecord->getCreatedTimestamp() : false;
+		};
+
 		// Check cache for creation date
-		$pageCreationDateTime = $this->wanCache->getWithSetCallback(
-			$this->wanCache->makeKey( 'pagetriage-page-created', $pageId ),
-			$this->wanCache::TTL_DAY,
-			function () use ( $pageId ) {
-				// The ptrp_created field is equivalent to creation_date
-				// property set during article metadata compilation.
-				$queueRecord = $this->queueLookup->getByPageId( $pageId );
-				return $queueRecord instanceof QueueRecord ? $queueRecord->getCreatedTimestamp() : false;
-			},
-			[ 'version' => PageTriage::CACHE_VERSION ]
-		);
+		$pageCreationDateTime = $this->wanCache->buildGetWithSetCallback()
+			->key( 'pagetriage-page-created', $pageId )
+			->keepForADay()
+			->valueVersion( PageTriage::CACHE_VERSION )
+			->callback( $callback )
+			->fetch();
 
 		// If still not found, return false.
 		if ( !$pageCreationDateTime ) {

@@ -146,43 +146,45 @@ class PageTriageUtil {
 
 		$key = ( $redirect ) ? 'pagetriage-unreviewed-redirects-stat' : 'pagetriage-unreviewed-articles-stat';
 
-		return $cache->getWithSetCallback(
-			$cache->makeKey( $key, $namespace ),
-			10 * $cache::TTL_MINUTE,
-			static function () use ( $namespace, $fname, $redirect ) {
-				$dbr = self::getReplicaConnection();
+		$callback = static function () use ( $namespace, $fname, $redirect ) {
+			$dbr = self::getReplicaConnection();
 
-				$conds = [
-					'ptrp_reviewed' => 0,
-					// remove redirect from the unreviewd number per bug40540
-					'page_is_redirect' => (int)$redirect,
-					// remove deletion nominations from stats per T205741
-					'ptrp_deleted' => 0,
-					'page_namespace' => $namespace
-				];
+			$conds = [
+				'ptrp_reviewed' => 0,
+				// remove redirect from the unreviewd number per bug40540
+				'page_is_redirect' => (int)$redirect,
+				// remove deletion nominations from stats per T205741
+				'ptrp_deleted' => 0,
+				'page_namespace' => $namespace
+			];
 
-				$res = $dbr->newSelectQueryBuilder()
-					->select( [
-						'total' => 'COUNT(ptrp_page_id)',
-						'oldest' => 'MIN(ptrp_reviewed_updated)'
-					] )
-					->from( 'pagetriage_page' )
-					->join( 'page', null, 'page_id = ptrp_page_id' )
-					->where( $conds )
-					->caller( $fname )
-					->fetchRow();
+			$res = $dbr->newSelectQueryBuilder()
+				->select( [
+					'total' => 'COUNT(ptrp_page_id)',
+					'oldest' => 'MIN(ptrp_reviewed_updated)'
+				] )
+				->from( 'pagetriage_page' )
+				->join( 'page', null, 'page_id = ptrp_page_id' )
+				->where( $conds )
+				->caller( $fname )
+				->fetchRow();
 
-				$data = [ 'count' => 0, 'oldest' => '' ];
+			$data = [ 'count' => 0, 'oldest' => '' ];
 
-				if ( $res ) {
-					$data['count'] = (int)$res->total;
-					$data['oldest'] = wfTimestamp( TS_ISO_8601, $res->oldest );
-				}
+			if ( $res ) {
+				$data['count'] = (int)$res->total;
+				$data['oldest'] = wfTimestamp( TS_ISO_8601, $res->oldest );
+			}
 
-				return $data;
-			},
-			[ 'version' => PageTriage::CACHE_VERSION ]
-		);
+			return $data;
+		};
+
+		return $cache->buildGetWithSetCallback()
+			->key( $key, $namespace )
+			->lifetime( 10 * $cache::TTL_MINUTE )
+			->valueVersion( PageTriage::CACHE_VERSION )
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
@@ -233,39 +235,41 @@ class PageTriageUtil {
 
 		$key = ( $redirect ) ? 'pagetriage-reviewed-redirects-stat' : 'pagetriage-reviewed-articles-stat';
 
-		return $cache->getWithSetCallback(
-			$cache->makeKey( $key, $namespace ),
-			10 * $cache::TTL_MINUTE,
-			static function () use ( $namespace, $fname, $redirect ) {
-				$time = (int)wfTimestamp( TS_UNIX ) - 7 * 24 * 60 * 60;
+		$callback = static function () use ( $namespace, $fname, $redirect ) {
+			$time = (int)wfTimestamp( TS_UNIX ) - 7 * 24 * 60 * 60;
 
-				$dbr = self::getReplicaConnection();
-				$conds = [
-					// T310108
-					'ptrp_reviewed' => [ 1, 2 ],
-					'page_namespace' => $namespace,
-					'page_is_redirect' => (int)$redirect,
-					$dbr->expr( 'ptrp_reviewed_updated', '>', $dbr->timestamp( $time ) ),
-				];
+			$dbr = self::getReplicaConnection();
+			$conds = [
+				// T310108
+				'ptrp_reviewed' => [ 1, 2 ],
+				'page_namespace' => $namespace,
+				'page_is_redirect' => (int)$redirect,
+				$dbr->expr( 'ptrp_reviewed_updated', '>', $dbr->timestamp( $time ) ),
+			];
 
-				$res = $dbr->newSelectQueryBuilder()
-					->select( [ 'reviewed_count' => 'COUNT(ptrp_page_id)' ] )
-					->from( 'pagetriage_page' )
-					->join( 'page', null, 'page_id = ptrp_page_id' )
-					->where( $conds )
-					->caller( $fname )
-					->fetchRow();
+			$res = $dbr->newSelectQueryBuilder()
+				->select( [ 'reviewed_count' => 'COUNT(ptrp_page_id)' ] )
+				->from( 'pagetriage_page' )
+				->join( 'page', null, 'page_id = ptrp_page_id' )
+				->where( $conds )
+				->caller( $fname )
+				->fetchRow();
 
-				$data = [ 'reviewed_count' => 0 ];
+			$data = [ 'reviewed_count' => 0 ];
 
-				if ( $res ) {
-					$data['reviewed_count'] = (int)$res->reviewed_count;
-				}
+			if ( $res ) {
+				$data['reviewed_count'] = (int)$res->reviewed_count;
+			}
 
-				return $data;
-			},
-			[ 'version' => PageTriage::CACHE_VERSION ]
-		);
+			return $data;
+		};
+
+		return $cache->buildGetWithSetCallback()
+			->key( $key, $namespace )
+			->lifetime( 10 * $cache::TTL_MINUTE )
+			->valueVersion( PageTriage::CACHE_VERSION )
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
@@ -284,53 +288,55 @@ class PageTriageUtil {
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 		$fname = __METHOD__;
 
-		return $cache->getWithSetCallback(
-			'pagetriage-unreviewed-drafts-stats',
+		$callback = static function () use ( $fname, $config ) {
+			$dbr = self::getReplicaConnection();
+
+			$afcStateTagId = $dbr->newSelectQueryBuilder()
+				->select( 'ptrt_tag_id' )
+				->from( 'pagetriage_tags' )
+				->where( [ 'ptrt_tag_name' => 'afc_state' ] )
+				->caller( $fname )
+				->fetchField();
+
+			if ( !$afcStateTagId ) {
+				return [];
+			}
+
+			$conds = [
+				'ptrpt_tag_id' => $afcStateTagId,
+				'ptrpt_value' => (string)ArticleCompileAfcTag::PENDING,
+				'page_namespace' => $config->get( 'PageTriageDraftNamespaceId' )
+			];
+
+			$res = $dbr->newSelectQueryBuilder()
+				->select( [
+					'total' => 'COUNT(ptrp_page_id)',
+					'oldest' => 'MIN(ptrp_reviewed_updated)',
+				] )
+				->from( 'page' )
+				->join( 'pagetriage_page', null, 'page_id = ptrp_page_id' )
+				->join( 'pagetriage_page_tags', null, 'ptrp_page_id = ptrpt_page_id' )
+				->where( $conds )
+				->caller( $fname )
+				->fetchRow();
+
+			$data = [];
+
+			if ( $res ) {
+				$data['count'] = (int)$res->total;
+				$data['oldest'] = wfTimestamp( TS_ISO_8601, $res->oldest );
+			}
+
+			return $data;
+		};
+
+		return $cache->buildGetWithSetCallback()
+			->key( 'pagetriage-unreviewed-drafts-stats' )
 			// 10 minute cache
-			10 * $cache::TTL_MINUTE,
-			static function () use ( $fname, $config ) {
-				$dbr = self::getReplicaConnection();
-
-				$afcStateTagId = $dbr->newSelectQueryBuilder()
-					->select( 'ptrt_tag_id' )
-					->from( 'pagetriage_tags' )
-					->where( [ 'ptrt_tag_name' => 'afc_state' ] )
-					->caller( $fname )
-					->fetchField();
-
-				if ( !$afcStateTagId ) {
-					return [];
-				}
-
-				$conds = [
-					'ptrpt_tag_id' => $afcStateTagId,
-					'ptrpt_value' => (string)ArticleCompileAfcTag::PENDING,
-					'page_namespace' => $config->get( 'PageTriageDraftNamespaceId' )
-				];
-
-				$res = $dbr->newSelectQueryBuilder()
-					->select( [
-						'total' => 'COUNT(ptrp_page_id)',
-						'oldest' => 'MIN(ptrp_reviewed_updated)',
-					] )
-					->from( 'page' )
-					->join( 'pagetriage_page', null, 'page_id = ptrp_page_id' )
-					->join( 'pagetriage_page_tags', null, 'ptrp_page_id = ptrpt_page_id' )
-					->where( $conds )
-					->caller( $fname )
-					->fetchRow();
-
-				$data = [];
-
-				if ( $res ) {
-					$data['count'] = (int)$res->total;
-					$data['oldest'] = wfTimestamp( TS_ISO_8601, $res->oldest );
-				}
-
-				return $data;
-			},
-			[ 'version' => PageTriage::CACHE_VERSION ]
-		);
+			->lifetime( 10 * $cache::TTL_MINUTE )
+			->valueVersion( PageTriage::CACHE_VERSION )
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**

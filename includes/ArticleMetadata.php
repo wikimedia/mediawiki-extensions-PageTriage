@@ -222,31 +222,33 @@ class ArticleMetadata {
 		$fname = __METHOD__;
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 
-		return $cache->getWithSetCallback(
-			$cache->makeKey( 'pagetriage-valid-tags' ),
-			2 * $cache::TTL_DAY,
-			static function ( $oldValue, &$ttl ) use ( $fname ) {
-				$dbr = PageTriageUtil::getReplicaConnection();
-				$res = $dbr->newSelectQueryBuilder()
-					->select( [ 'ptrt_tag_id', 'ptrt_tag_name' ] )
-					->from( 'pagetriage_tags' )
-					->caller( $fname )
-					->fetchResultSet();
+		$callback = static function ( $oldValue, &$ttl ) use ( $fname ) {
+			$dbr = PageTriageUtil::getReplicaConnection();
+			$res = $dbr->newSelectQueryBuilder()
+				->select( [ 'ptrt_tag_id', 'ptrt_tag_name' ] )
+				->from( 'pagetriage_tags' )
+				->caller( $fname )
+				->fetchResultSet();
 
-				$tags = [];
-				foreach ( $res as $row ) {
-					$tags[$row->ptrt_tag_name] = $row->ptrt_tag_id;
-				}
+			$tags = [];
+			foreach ( $res as $row ) {
+				$tags[$row->ptrt_tag_name] = $row->ptrt_tag_id;
+			}
 
-				// Only set to cache if the result from db is not empty
-				if ( !$tags ) {
-					$ttl = WANObjectCache::TTL_UNCACHEABLE;
-				}
+			// Only set to cache if the result from db is not empty
+			if ( !$tags ) {
+				$ttl = WANObjectCache::TTL_UNCACHEABLE;
+			}
 
-				return $tags;
-			},
-			[ 'version' => PageTriage::CACHE_VERSION ]
-		);
+			return $tags;
+		};
+
+		return $cache->buildGetWithSetCallback()
+			->key( 'pagetriage-valid-tags' )
+			->lifetime( 2 * $cache::TTL_DAY )
+			->valueVersion( PageTriage::CACHE_VERSION )
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
